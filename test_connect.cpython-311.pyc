@@ -1,0 +1,30 @@
+from database.connection import get_connection
+
+def test_users_table():
+    try:
+        print("Connecting...")
+        conn = get_connection()
+        print("Connected!")
+        cur = conn.cursor()
+
+        print("Running query...")
+        cur.execute('SELECT * FROM "USERS" LIMIT 1;')
+        print("Query done!")
+        row = cur.fetchone()
+
+        if row:
+            print("Connection successful! Sample row:")
+            print(row)
+        else:
+            print("Connected, but no data found in users table.")
+
+        cur.close()
+        conn.close()
+
+    except Exception as e:
+        print("Database connection failed:")
+        print(e)
+
+
+if __name__ == "__main__":
+    test_users_table()
